@@ -131,6 +131,7 @@ class TranslateWindow(QMainWindow):
 
         self.sg.s("window-width", width)
         self.sg.s("window-height", height)
+        self.sg.s("del-wrapping", self.cb_del_wrapping.isChecked())
 
         # 接受关闭事件，默认行为是关闭窗口
         event.accept()
@@ -165,7 +166,8 @@ class TranslateWindow(QMainWindow):
         self.cb_lang.setCurrentIndex(j)
         self.cb_lang_from.setCurrentIndex(j_from)
 
-        self.cb_del_wrapping.setChecked(True)
+        self.cb_del_wrapping.setChecked(bool(self.sg.g("del-wrapping", True)))
+        self.cb_del_wrapping.toggled.connect(self._on_del_wrapping_toggled)
 
         tt = _("Select text and use the shortcut key '{}' to copy, "
                "the copied text will not be automatically translated").format("Ctrl+Alt+C")
@@ -222,6 +224,9 @@ class TranslateWindow(QMainWindow):
 
     def _del_wrapping(self):
         self.cb_del_wrapping.setChecked(not self.cb_del_wrapping.isChecked())
+
+    def _on_del_wrapping_toggled(self, checked):
+        self.sg.s("del-wrapping", bool(checked))
 
     def _open_prf(self):
         self.tray.open_prf()
