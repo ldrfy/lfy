@@ -13,6 +13,10 @@
 			<default>true</default>
 			<description>After the translation is completed, a system notification is automatically sent</description>
 		</key>
+		<key type="b" name="del-wrapping">
+			<default>true</default>
+			<description>Remove line breaks before translation</description>
+		</key>
 		<key type="s" name="color-scheme">
 			<choices>
 				<choice value="auto" />

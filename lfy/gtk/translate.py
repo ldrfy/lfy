@@ -79,6 +79,8 @@ class TranslateWindow(Adw.ApplicationWindow):
 
         self.menu_btn.props.popover.add_child(ThemeSwitcher(), 'theme')
 
+        self.cb_del_wrapping.set_active(bool(self.sg.g("del-wrapping")))
+        self.cb_del_wrapping.connect('toggled', self._on_del_wrapping_toggled)
         self.connect('unrealize', self._save_settings)
 
         self.custom_translate_tmpl = self.sg0.get_string("custom-translate")
@@ -128,6 +130,10 @@ class TranslateWindow(Adw.ApplicationWindow):
         self.sg.s("server-selected-key", self.server_t.key)
         self.sg.s("lang-selected-n", self.lang_t.n)
         self.sg.s("lang-from-selected-n", self.lang_from_t.n)
+        self.sg.s("del-wrapping", self.cb_del_wrapping.get_active())
+
+    def _on_del_wrapping_toggled(self, check_btn):
+        self.sg.s("del-wrapping", check_btn.get_active())
 
     @Gtk.Template.Callback()
     def _on_server_changed(self, drop_down, _a):
